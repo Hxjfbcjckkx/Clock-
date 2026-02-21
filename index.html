@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Full Countdown</title>
+<meta name="theme-color" content="#0f0f0f">
+
+<style>
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont;
+  background:#0f0f0f;
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+.card{
+  background:#1c1c1e;
+  padding:25px;
+  border-radius:20px;
+  text-align:center;
+  width:95%;
+  max-width:420px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+.grid{
+  display:grid;
+  grid-template-columns: repeat(3,1fr);
+  gap:15px;
+}
+
+.box{
+  background:#2c2c2e;
+  padding:15px 5px;
+  border-radius:12px;
+}
+
+.number{
+  font-size:22px;
+  font-weight:700;
+}
+
+.label{
+  font-size:12px;
+  opacity:0.6;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="grid">
+    <div class="box">
+      <div class="number" id="months">0</div>
+      <div class="label">Months</div>
+    </div>
+    <div class="box">
+      <div class="number" id="days">0</div>
+      <div class="label">Days</div>
+    </div>
+    <div class="box">
+      <div class="number" id="hours">0</div>
+      <div class="label">Hours</div>
+    </div>
+    <div class="box">
+      <div class="number" id="minutes">0</div>
+      <div class="label">Minutes</div>
+    </div>
+    <div class="box">
+      <div class="number" id="seconds">0</div>
+      <div class="label">Seconds</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const targetDate = new Date("December 31, 2026 00:00:00");
+
+function updateCountdown(){
+
+  const now = new Date();
+
+  if(now >= targetDate){
+    document.querySelector(".card").innerHTML = "<h2>EVENT STARTED 🎉</h2>";
+    return;
+  }
+
+  let months = (targetDate.getFullYear() - now.getFullYear()) * 12;
+  months += targetDate.getMonth() - now.getMonth();
+
+  let tempDate = new Date(now);
+  tempDate.setMonth(tempDate.getMonth() + months);
+
+  if(tempDate > targetDate){
+    months--;
+    tempDate.setMonth(tempDate.getMonth() - 1);
+  }
+
+  const diff = targetDate - tempDate;
+
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((diff / (1000 * 60)) % 60);
+  const seconds = Math.floor((diff / 1000) % 60);
+
+  document.getElementById("months").innerText = months;
+  document.getElementById("days").innerText = days;
+  document.getElementById("hours").innerText = hours;
+  document.getElementById("minutes").innerText = minutes;
+  document.getElementById("seconds").innerText = seconds;
+}
+
+setInterval(updateCountdown,1000);
+updateCountdown();
+</script>
+
+</body>
+</html>
